@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Tracker - Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        <div class="auth-card">
+            <div class="brand">
+                <div class="logo-badge">AT</div>
+                <div>
+                    <h1>Attendance Tracker</h1>
+                    <p></p>
+                </div>
+            </div>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <div class="error">{{ messages[0] }}</div>
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('login') }}" autocomplete="off">
+                <label>Username</label>
+                <input type="text" name="username" required autocomplete="off">
+
+                <label>Password</label>
+                <input type="password" name="password" required autocomplete="new-password">
+
+                <button type="submit" class="primary-btn">Login</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

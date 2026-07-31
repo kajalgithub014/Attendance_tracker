@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand side-brand">
+                <div class="logo-badge">AT</div>
+                <div>
+                    <h1>Admin Panel</h1>
+                    <p>View-only attendance</p>
+                </div>
+            </div>
+
+            <a class="primary-btn full-btn" href="{{ url_for('create_user') }}">Create New User</a>
+            <a class="secondary-btn full-btn" href="{{ url_for('admin_settings') }}">Change Admin Credentials</a>
+
+            <div class="sidebar-section">
+                <h3>Registered Users</h3>
+                <div class="user-list">
+                    {% for user in users %}
+                        <a
+                            href="{{ url_for('admin_dashboard', user_id=user[0]) }}"
+                            class="user-item {% if selected_user_id == user[0] %}active{% endif %}"
+                        >
+                            <span>{{ user[1] }}</span>
+                            <small>{{ user[2] }}</small>
+                        </a>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <a class="secondary-btn full-btn" href="{{ url_for('logout') }}">Logout</a>
+        </aside>
+
+        <main class="content">
+            <div class="content-header">
+                <div>
+                    <h2>Admin Dashboard</h2>
+                    <p>Attendance management</p>
+                </div>
+            </div>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <div class="error">{{ messages[0] }}</div>
+                {% endif %}
+            {% endwith %}
+
+            <section class="panel">
+                <h3>
+                    {% if selected_user %}
+                        Attendance Logs for {{ selected_user[1] }}
+                    {% else %}
+                        Select a user to view attendance logs
+                    {% endif %}
+                </h3>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>In-Time</th>
+                                <th>Out-Time</th>
+                                <th>Total Hours</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if records %}
+                                {% for row in records %}
+                                <tr>
+                                    <td>{{ row[0] }}</td>
+                                    <td>{{ row[1] if row[1] else "" }}</td>
+                                    <td>{{ row[2] if row[2] else "" }}</td>
+                                    <td>{{ '%.2f'|format(row[3]) if row[3] is not none else "" }}</td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="4" class="empty-state">No attendance records yet for this user.</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
